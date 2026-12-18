@@ -45,9 +45,9 @@
   <main>
     <section class="hero center" style="padding-bottom: var(--space-6);">
       <div class="container">
-        <p class="eyebrow">Free tool</p>
-        <h1>GST: Composition<br>or Regular?</h1>
-        <p class="hero-text">Enter a few numbers and see which scheme leaves more money with you, and whether you're even eligible for composition.</p>
+        <p class="eyebrow">Tools</p>
+        <h1>GST Scheme Analysis: Composition vs Regular</h1>
+        <p class="hero-text">Put in a few numbers. See which plan costs you less. See if you can use it at all.</p>
       </div>
     </section>
 
@@ -84,7 +84,7 @@
           <div class="field">
             <label for="b2b">Share of sales to GST-registered businesses: <strong id="b2bOut">30%</strong></label>
             <input id="b2b" type="range" min="0" max="100" step="5" value="30">
-            <span class="hint">Registered buyers can claim back the GST you charge. Under composition they can't.</span>
+            <span class="hint">Business buyers get back the GST you charge. In composition, they can't.</span>
           </div>
 
           <div class="field-row">
@@ -146,12 +146,12 @@
           </div>
 
           <div class="panel" style="margin-top: var(--space-3);">
-            <h3>How this is worked out</h3>
+            <h3>Methodology</h3>
             <ul class="notes" style="margin-top:0;">
-              <li><strong>Composition:</strong> you pay a flat rate on turnover from your own pocket, can't charge GST on invoices, and can't claim GST paid on purchases.</li>
-              <li><strong>Regular:</strong> registered buyers pay GST on top and claim it back, so it costs you nothing. For consumers we assume your price stays the same, so the GST comes out of it. GST on purchases is set off against GST on sales.</li>
-              <li>Rates: 1% for manufacturers and traders, 5% for restaurants, 6% for other services. Composition limits: ₹1.5 crore (₹75 lakh in special category states) for goods and restaurants, ₹50 lakh for services.</li>
-              <li>This is an estimate to help you decide. It doesn't cover every rule, such as exempt supplies, e-commerce sales or reverse charge. <a href="index.html#contact" style="color:var(--primary); text-decoration:underline;">Talk to the team</a> before you switch.</li>
+              <li><strong>Composition:</strong> You pay a small, flat tax on your sales. It comes from your pocket. You can't add GST to your bills. You can't get back GST you paid when you buy.</li>
+              <li><strong>Regular:</strong> Business buyers pay GST on top and get it back. So it costs you nothing. For other buyers, we think your price stays the same, so the GST comes out of it. GST you pay when you buy is taken off the GST you owe.</li>
+              <li>Rates: 1% for makers and shops, 5% for restaurants, 6% for services. Limits: ₹1.5 crore for goods and restaurants (₹75 lakh in special category states), ₹50 lakh for services.</li>
+              <li>This is a guess to help you pick. It does not cover every rule. <a href="index.html#contact" style="color:var(--primary); text-decoration:underline;">Talk to the team</a> before you switch.</li>
             </ul>
           </div>
         </div>
@@ -210,7 +210,7 @@
 
         const reasons = [];
         if (T > s.limit) reasons.push(`Turnover is above the ₹${words(s.limit)} limit`);
-        if (interstate) reasons.push("Composition dealers can't sell outside their state or abroad");
+        if (interstate) reasons.push("In composition, you can't sell to other states or other countries");
         const eligible = reasons.length === 0;
 
         const diff = Math.abs(cTotal - rTotal);
@@ -229,23 +229,23 @@
           $("verdictSub").textContent = reasons.join(". ") + ".";
         } else if (diff < 1) {
           $("verdict").textContent = "It's a tie.";
-          $("verdictSub").textContent = "Both schemes cost about the same. Regular keeps you open to business buyers.";
+          $("verdictSub").textContent = "Both cost about the same. Regular keeps business buyers happy.";
         } else if (compCheaper) {
           $("verdict").innerHTML = `Composition saves you about <span class="accent">${inr(diff)}</span> a year.`;
-          $("verdictSub").textContent = "With fewer returns to file, too.";
+          $("verdictSub").textContent = "You also file fewer forms.";
         } else {
           $("verdict").innerHTML = `Regular saves you about <span class="accent">${inr(diff)}</span> a year.`;
-          $("verdictSub").textContent = "Mainly because you can claim back GST on your purchases.";
+          $("verdictSub").textContent = "Mostly because you get back the GST you pay when you buy.";
         }
 
         const notes = [];
         if (eligible && compCheaper && b2b >= 0.3) {
-          notes.push(`${Math.round(b2b * 100)}% of your sales go to registered businesses. Under composition they can't claim GST credit on your bills, so some may prefer a supplier on the regular scheme.`);
+          notes.push(`${Math.round(b2b * 100)}% of your sales go to businesses. In composition, they can't get GST back on your bills. Some may pick someone else.`);
         }
         if (unused > 0) {
-          notes.push(`Under regular, about ${inr(unused)} of input credit would be left unused this year. It carries forward, so it isn't lost.`);
+          notes.push(`In regular, about ${inr(unused)} of GST credit is not used this year. It moves to next year. It is not lost.`);
         }
-        notes.push("Under composition you issue a bill of supply, not a tax invoice, and can't show GST on it.");
+        notes.push("In composition, you give a bill of supply, not a tax invoice. It can't show GST.");
         $("notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
       }
 

@@ -123,7 +123,7 @@
         { label: "Next month", score: 2 },
         { label: "Just exploring", score: 0 } ] },
 
-      { id: "context", title: "Anything else we should know?", hint: "Optional. A line or two is plenty.", type: "text", optional: true,
+      { id: "context", title: "Anything else we should know?", hint: "You can skip this. A line or two is fine.", type: "text", optional: true,
         placeholder: "e.g. We have 6 retainer clients and two in the US." },
 
       { id: "contact", title: "Where should we send your quote?", type: "fields", fields: [
@@ -253,7 +253,7 @@
         const msg = message();
         $("qScreen").innerHTML = `
           <h1 class="quote-title">Send it to the team.</h1>
-          <p class="muted">Your answers are ready. Send them on WhatsApp or by email and we'll come back with a quote, usually within the hour.</p>
+          <p class="muted">Your answers are ready. Send them on WhatsApp or email. We will send you a price, most times in less than 1 hour.</p>
           <div class="send-options">
             <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">Send on WhatsApp</a>
             <a class="btn btn-secondary" href="mailto:${EMAIL}?subject=${encodeURIComponent("Quote request: " + answers.contact.agency)}&body=${encodeURIComponent(msg)}">Send by email</a>
