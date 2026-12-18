@@ -47,7 +47,7 @@
       <div class="container">
         <p class="eyebrow">Tools</p>
         <h1>Loan EMI &amp; Amortisation Calculator</h1>
-        <p class="hero-text">See what you pay each month. See how much interest you pay. See your loan go down each year.</p>
+        <p class="hero-text">See what you pay each month. See how much interest you pay. See your loan go down, month by month.</p>
       </div>
     </section>
 
@@ -105,12 +105,16 @@
           </div>
 
           <div class="panel" style="margin-top: var(--space-3);">
-            <h3>Amortisation Schedule</h3>
-            <div class="table-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom: var(--space-2);">
+              <h3 style="margin:0;">Amortisation Schedule</h3>
+              <div class="segmented" style="width:auto;" role="radiogroup" aria-label="Schedule view">
+                <input type="radio" name="view" id="vYearly" value="yearly" checked><label for="vYearly" style="padding:6px 16px;">Yearly</label>
+                <input type="radio" name="view" id="vMonthly" value="monthly"><label for="vMonthly" style="padding:6px 16px;">Monthly</label>
+              </div>
+            </div>
+            <div class="table-wrap" style="max-height: 560px; overflow-y: auto;">
               <table class="data-table">
-                <thead>
-                  <tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr>
-                </thead>
+                <thead id="schedHead"></thead>
                 <tbody id="schedule"></tbody>
               </table>
             </div>
@@ -138,6 +142,8 @@
       const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
       const words = (n) => n >= 1e7 ? (n / 1e7).toFixed(2).replace(/\.?0+$/, "") + " crore"
                          : n >= 1e5 ? (n / 1e5).toFixed(2).replace(/\.?0+$/, "") + " lakh" : "";
+
+      let viewTouched = false;
 
       function sync(a, b) {
         a.addEventListener("input", () => { b.value = a.value; calc(); });
@@ -175,16 +181,32 @@
         $("pctP").textContent = pP.toFixed(0) + "%";
         $("pctI").textContent = pI.toFixed(0) + "%";
 
-        // Yearly schedule
-        let balance = P, rows = "";
-        for (let y = 1; y <= Math.ceil(n / 12); y++) {
-          let py = 0, iy = 0;
-          for (let m = 0; m < 12 && (y - 1) * 12 + m < n; m++) {
-            const i = balance * r;
-            const p = Math.min(emi - i, balance);
-            iy += i; py += p; balance -= p;
+        // Month-by-month amortisation
+        const months = [];
+        let balance = P;
+        for (let m = 1; m <= n; m++) {
+          const i = balance * r;
+          const p = m === n ? balance : Math.min(emi - i, balance);
+          balance -= p;
+          months.push({ m, emi: p + i, p, i, bal: Math.max(0, balance) });
+        }
+
+        // Schedule view follows the tenure unit unless the visitor picked one
+        if (!viewTouched) document.getElementById(unit === "months" ? "vMonthly" : "vYearly").checked = true;
+        const view = document.querySelector('input[name="view"]:checked').value;
+
+        let rows = "";
+        if (view === "monthly") {
+          $("schedHead").innerHTML = "<tr><th>Month</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance left</th></tr>";
+          rows = months.map((x) => `<tr><td>${x.m}</td><td>${inr(x.emi)}</td><td>${inr(x.p)}</td><td>${inr(x.i)}</td><td>${inr(x.bal)}</td></tr>`).join("");
+        } else {
+          $("schedHead").innerHTML = "<tr><th>Year</th><th>Months</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr>";
+          for (let y = 0; y * 12 < n; y++) {
+            const slice = months.slice(y * 12, y * 12 + 12);
+            const py = slice.reduce((a, x) => a + x.p, 0);
+            const iy = slice.reduce((a, x) => a + x.i, 0);
+            rows += `<tr><td>${y + 1}</td><td>${slice[0].m}–${slice[slice.length - 1].m}</td><td>${inr(py)}</td><td>${inr(iy)}</td><td>${inr(slice[slice.length - 1].bal)}</td></tr>`;
           }
-          rows += `<tr><td>${y}</td><td>${inr(py)}</td><td>${inr(iy)}</td><td>${inr(Math.max(0, balance))}</td></tr>`;
         }
         $("schedule").innerHTML = rows;
       }
@@ -193,6 +215,7 @@
       sync($("rate"), $("rateRange"));
       $("tenure").addEventListener("input", calc);
       document.querySelectorAll('input[name="unit"]').forEach((el) => el.addEventListener("change", calc));
+      document.querySelectorAll('input[name="view"]').forEach((el) => el.addEventListener("change", () => { viewTouched = true; calc(); }));
       calc();
     })();
   </script>

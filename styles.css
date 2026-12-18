@@ -1196,3 +1196,5 @@ dialog.sheet::backdrop {
   justify-content: space-between;
   margin-top: var(--space-3);
 }
+
+.data-table thead th { position: sticky; top: 0; background: var(--white); }
