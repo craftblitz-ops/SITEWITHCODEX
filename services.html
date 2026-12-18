@@ -12,7 +12,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services Offered | CA Services</title>
+  <title>Services Offered | R. Agrawal & Co.</title>
   <meta
     name="description"
     content="Explore our full range of consultancy, finance, audit, accounting, taxation, compliance, valuation, and business advisory services."
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -35,15 +35,20 @@
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="logo">R. Agrawal & Co</a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-
+      <a href="index.html" class="logo">R. Agrawal & Co.</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
         <a href="services.html">Services</a>
-        <a href="index.html#about">Why Us?</a>
-        <a href="index.html#contact" class="btn" style="color: #fff9e5;">Contact</a>
+        <div class="nav-dropdown">
+          <button type="button" aria-haspopup="true">Tools</button>
+          <div class="dropdown-menu">
+            <a href="gst-composition-vs-regular.html"><strong>GST: Composition vs Regular</strong><span>Which scheme costs you less</span></a>
+            <a href="emi-calculator.html"><strong>EMI Calculator</strong><span>Monthly instalment and total interest</span></a>
+          </div>
+        </div>
+        <a href="index.html#why">Why us</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact" class="btn btn-sm">Talk to the team</a>
       </nav>
     </div>
   </header>
@@ -51,15 +56,14 @@
   <section class="hero">
     <div class="container">
       <div class="section-label">What We Offer</div>
-      <h1>Services Offered</h1>
+      <h1>Professional Services</h1>
       <p class="hero-text">
-        We offer a wide range of professional services across consultancy, finance,
-        compliance, valuation, restructuring, audit, accounting, and taxation.
+        Tax, books, audits, and more. We do it all, in one place.
       </p>
 
       <div class="hero-actions">
         <a href="#all-services" class="btn">Explore Services</a>
-        <a href="index.html#contact" class="btn btn-secondary">Get in Touch</a>
+        <a href="index.html#contact" class="btn btn-secondary">Talk to the team</a>
       </div>
     </div>
   </section>
@@ -67,11 +71,9 @@
   <section class="section" id="all-services">
     <div class="container">
       <div class="section-label">Core Services</div>
-      <h2>Professional support across every stage of business</h2>
+      <h2>Advisory, Assurance &amp; Compliance Services</h2>
       <p class="section-intro">
-        From advisory and finance to compliance and assurance, our services are designed
-        to support businesses, promoters, management teams, and individuals with
-        practical and reliable guidance.
+        Big or small, new or old. We help your business at each step.
       </p>
 
       <div class="cards">
@@ -183,6 +185,7 @@
           <ul class="check-list">
             <li>Income tax return preparation and filing</li>
             <li>Tax planning and advisory</li>
+            <li>Transition support for the new Income Tax Act, 2025</li>
             <li>Representation before tax authorities</li>
             <li>Tax compliance and audit support</li>
             <li>International taxation advisory</li>
@@ -197,19 +200,18 @@
     <div class="container split">
       <div>
         <div class="section-label">Why Choose Us</div>
-        <h2>Reliable guidance with practical business understanding</h2>
+        <h2>Advisory-Led Practice</h2>
         <p class="section-intro">
-          We combine technical knowledge with practical support so clients can make
-          better decisions, stay compliant, and move forward with confidence.
+          We know the rules. We know business too. We help you pick well, stay safe, and grow.
         </p>
       </div>
 
       <div class="about-box">
         <ul class="check-list">
-          <li>Advisory-first approach</li>
-          <li>Support across business, finance, and compliance matters</li>
-          <li>Practical guidance for growth, restructuring, and control</li>
-          <li>End-to-end professional assistance under one roof</li>
+          <li>We give advice first.</li>
+          <li>Help with money, tax, and rules.</li>
+          <li>Help to grow or change your business.</li>
+          <li>All of it, from one team.</li>
         </ul>
       </div>
     </div>
@@ -219,11 +221,12 @@
     <div class="container cta-box">
       <div>
         <div class="section-label light">Need Professional Support?</div>
-        <h2>Let’s discuss the right solution for your requirement.</h2>
+        <h2>Engagement Scoping</h2>
+        <p class="light" style="margin:0;">Tell us what you need. We will find the right fit.</p>
       </div>
 
       <div class="hero-actions">
-        <a href="index.html#contact" class="btn btn-light">Contact Us</a>
+        <a href="index.html#contact" class="btn btn-light">Talk to the team</a>
         <a href="index.html" class="btn btn-secondary">Back to Home</a>
       </div>
     </div>
@@ -234,41 +237,37 @@
       <div class="footer-grid">
         <div class="footer-col">
           <h4>R. Agrawal & Co.</h4>
-          <p>Chartered Accountants helping businesses and individuals in Raipur with accounting, taxation, GST and audit services.</p>
-          <p>[Add your office address, city, PIN code]</p>
+          <p>Chartered Accountants</p>
+          <p>FRN: 040002C</p>
+          <p>Floor 1, 46/39, Geeta Nagar<br>Raipur (CG) 492001</p>
         </div>
-
         <div class="footer-col">
-          <h4>Quick Links</h4>
-          <a href="index.html">Home</a>
-          <a href="index.html#about">Why Us?</a>
-          <a href="index.html#testimonials">Reviews</a>
-          <a href="index.html#contact">Contact</a>
+          <h4>Explore</h4>
+          <a href="services.html">Services</a>
+          <a href="gst-composition-vs-regular.html">GST scheme comparison</a>
+          <a href="emi-calculator.html">EMI calculator</a>
+          <a href="index.html#reviews">Reviews</a>
         </div>
-
         <div class="footer-col">
-          <h4>Get in Touch</h4>
-          <a href="mailto:businessrahul.1191@gmail.com">Email Us</a>
-          <a href="tel:+919232111200">Call Us</a>
-          <a href="https://wa.me/919232111200?text=Hi%20I%20visited%20your%20website%20and%20want%20to%20know%20more." target="_blank">WhatsApp</a>
+          <h4>Get in touch</h4>
+          <a href="https://wa.me/919232111200?text=Hi%20I%20visited%20your%20website%20and%20want%20to%20know%20more." target="_blank" rel="noopener">WhatsApp</a>
+          <a href="tel:+919232111200">+91 92321 11200</a>
+          <a href="mailto:businessrahul.1191@gmail.com">Email us</a>
         </div>
-
         <div class="footer-col">
           <h4>Credentials</h4>
           <p>CA Rahul Agrawal</p>
-          <p>ICAI Membership No.: 492273</p>
-          <p>Firm Registration No.: FNA313378</p>
+          <p>ICAI Membership No. 492273</p>
+          <p>Firm Regn. Number 040002C</p>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <span>© <span id="year"></span> Agrawal & Associates. All rights reserved.</span>
+        <span>© <span id="year"></span> R. Agrawal & Co. All rights reserved.</span>
         <div class="legal-links">
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="terms-of-service.html">Terms of Service</a>
         </div>
       </div>
-
       <p class="footer-disclaimer">
         As per the guidelines of the Institute of Chartered Accountants of India (ICAI), this website is intended for informational purposes only and should not be construed as a solicitation of professional work or advertisement.
       </p>
