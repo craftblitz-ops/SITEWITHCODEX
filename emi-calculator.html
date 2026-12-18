@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18362344918"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18362344918');
+    gtag('config', 'AW-18362344918/aFgICIaK-tocENbL7LNE', {
+      'phone_conversion_number': 'REPLACE WITH VALUE'
+    });
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI Calculator | R. Agrawal & Co.</title>
+  <meta name="description" content="Calculate your monthly loan EMI, total interest and a year-by-year repayment schedule." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">R. Agrawal & Co.</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="services.html">Services</a>
+        <div class="nav-dropdown">
+          <button type="button" aria-haspopup="true">Tools</button>
+          <div class="dropdown-menu">
+            <a href="gst-composition-vs-regular.html"><strong>GST: Composition vs Regular</strong><span>Which scheme costs you less</span></a>
+            <a href="emi-calculator.html"><strong>EMI Calculator</strong><span>Monthly instalment and total interest</span></a>
+          </div>
+        </div>
+        <a href="index.html#why">Why us</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact" class="btn btn-sm">Talk to the team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero center" style="padding-bottom: var(--space-6);">
+      <div class="container">
+        <p class="eyebrow">Free tool</p>
+        <h1>EMI Calculator</h1>
+        <p class="hero-text">See your monthly instalment, the total interest you'll pay, and how the loan comes down year by year.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container tool-layout">
+        <form class="panel" id="emiForm" onsubmit="return false;">
+          <h3>Your loan</h3>
+
+          <div class="field">
+            <label for="amount">Loan amount</label>
+            <div class="input-prefix"><span>₹</span><input id="amount" type="number" min="0" step="10000" value="1000000" inputmode="numeric"></div>
+            <input id="amountRange" type="range" min="50000" max="20000000" step="50000" value="1000000" aria-label="Loan amount slider">
+            <span class="hint" id="amountWords"></span>
+          </div>
+
+          <div class="field">
+            <label for="rate">Interest rate (% per year)</label>
+            <input id="rate" type="number" min="0" max="50" step="0.05" value="9.5" inputmode="decimal">
+            <input id="rateRange" type="range" min="1" max="24" step="0.05" value="9.5" aria-label="Interest rate slider">
+          </div>
+
+          <div class="field">
+            <label for="tenure">Tenure</label>
+            <div class="field-row" style="align-items:center;">
+              <input id="tenure" type="number" min="1" step="1" value="10" inputmode="numeric">
+              <div class="segmented">
+                <input type="radio" name="unit" id="uYears" value="years" checked><label for="uYears">Years</label>
+                <input type="radio" name="unit" id="uMonths" value="months"><label for="uMonths">Months</label>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div>
+          <div class="panel">
+            <p class="section-label">Monthly EMI</p>
+            <div class="hero-number" id="emi">₹0</div>
+            <p class="muted" id="emiSub"></p>
+
+            <div class="kv">
+              <div><span>Principal</span><strong id="principal"></strong></div>
+              <div><span>Total interest</span><strong id="interest"></strong></div>
+              <div><span>Total payable</span><strong id="total"></strong></div>
+            </div>
+
+            <p style="font-size:0.9rem; font-weight:600; margin-bottom:4px;">Where your money goes</p>
+            <div class="split-bar" role="img" id="splitBar">
+              <div id="barP" style="background:#00806B; border-radius:4px 0 0 4px;"></div>
+              <div id="barI" style="background:#B87A0F; border-radius:0 4px 4px 0;"></div>
+            </div>
+            <div class="legend">
+              <span><i style="background:#00806B"></i>Principal <strong id="pctP" style="color:var(--text)"></strong></span>
+              <span><i style="background:#B87A0F"></i>Interest <strong id="pctI" style="color:var(--text)"></strong></span>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: var(--space-3);">
+            <h3>Year-by-year breakdown</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr>
+                </thead>
+                <tbody id="schedule"></tbody>
+              </table>
+            </div>
+            <p class="form-note">Assumes a fixed rate and equal monthly instalments starting one month after the loan is paid out. Your lender's figures may differ slightly because of rounding and processing fees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container cta-box">
+        <div>
+          <p class="section-label light">Taking a business loan?</p>
+          <h2>We'll help with projections and paperwork.</h2>
+        </div>
+        <a href="index.html#contact" class="btn btn-light">Talk to the team</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+      const words = (n) => n >= 1e7 ? (n / 1e7).toFixed(2).replace(/\.?0+$/, "") + " crore"
+                         : n >= 1e5 ? (n / 1e5).toFixed(2).replace(/\.?0+$/, "") + " lakh" : "";
+
+      function sync(a, b) {
+        a.addEventListener("input", () => { b.value = a.value; calc(); });
+        b.addEventListener("input", () => { a.value = b.value; calc(); });
+      }
+
+      function calc() {
+        const P = Math.max(0, +$("amount").value || 0);
+        const annual = Math.max(0, +$("rate").value || 0);
+        const unit = document.querySelector('input[name="unit"]:checked').value;
+        const t = Math.max(1, Math.round(+$("tenure").value || 1));
+        const n = unit === "years" ? t * 12 : t;
+        const r = annual / 12 / 100;
+
+        const emi = r === 0 ? P / n : P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+        const total = emi * n;
+        const interest = total - P;
+
+        $("amountWords").textContent = words(P) ? "₹" + words(P) : "";
+        $("emi").textContent = inr(emi);
+        const yrs = Math.floor(n / 12), mos = n % 12;
+        $("emiSub").textContent = `for ${n} months` + (n >= 12 ? ` (${yrs} yr${yrs > 1 ? "s" : ""}${mos ? " " + mos + " mo" : ""})` : "") + ` at ${annual}% a year`;
+        $("principal").textContent = inr(P);
+        $("interest").textContent = inr(interest);
+        $("total").textContent = inr(total);
+
+        const pP = total ? P / total * 100 : 100;
+        const pI = 100 - pP;
+        $("barP").style.width = pP + "%";
+        $("barI").style.width = pI + "%";
+        $("barP").title = `Principal: ${inr(P)} (${pP.toFixed(0)}%)`;
+        $("barI").title = `Interest: ${inr(interest)} (${pI.toFixed(0)}%)`;
+        $("barI").style.display = interest > 0.5 ? "" : "none";
+        $("splitBar").setAttribute("aria-label", `Principal ${pP.toFixed(0)} percent, interest ${pI.toFixed(0)} percent of total payable`);
+        $("pctP").textContent = pP.toFixed(0) + "%";
+        $("pctI").textContent = pI.toFixed(0) + "%";
+
+        // Yearly schedule
+        let balance = P, rows = "";
+        for (let y = 1; y <= Math.ceil(n / 12); y++) {
+          let py = 0, iy = 0;
+          for (let m = 0; m < 12 && (y - 1) * 12 + m < n; m++) {
+            const i = balance * r;
+            const p = Math.min(emi - i, balance);
+            iy += i; py += p; balance -= p;
+          }
+          rows += `<tr><td>${y}</td><td>${inr(py)}</td><td>${inr(iy)}</td><td>${inr(Math.max(0, balance))}</td></tr>`;
+        }
+        $("schedule").innerHTML = rows;
+      }
+
+      sync($("amount"), $("amountRange"));
+      sync($("rate"), $("rateRange"));
+      $("tenure").addEventListener("input", calc);
+      document.querySelectorAll('input[name="unit"]').forEach((el) => el.addEventListener("change", calc));
+      calc();
+    })();
+  </script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>R. Agrawal & Co.</h4>
+          <p>Chartered Accountants</p>
+          <p>FRN: 040002C</p>
+          <p>Floor 1, 46/39, Geeta Nagar<br>Raipur (CG) 492001</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="services.html">Services</a>
+          <a href="gst-composition-vs-regular.html">GST scheme comparison</a>
+          <a href="emi-calculator.html">EMI calculator</a>
+          <a href="index.html#reviews">Reviews</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <a href="https://wa.me/919232111200?text=Hi%20I%20visited%20your%20website%20and%20want%20to%20know%20more." target="_blank" rel="noopener">WhatsApp</a>
+          <a href="tel:+919232111200">+91 92321 11200</a>
+          <a href="mailto:businessrahul.1191@gmail.com">Email us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Credentials</h4>
+          <p>CA Rahul Agrawal</p>
+          <p>ICAI Membership No. 492273</p>
+          <p>Firm Regn. Number 040002C</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> R. Agrawal & Co. All rights reserved.</span>
+        <div class="legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        As per the guidelines of the Institute of Chartered Accountants of India (ICAI), this website is intended for informational purposes only and should not be construed as a solicitation of professional work or advertisement.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
