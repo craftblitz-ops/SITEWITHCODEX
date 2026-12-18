@@ -1198,3 +1198,15 @@ dialog.sheet::backdrop {
 }
 
 .data-table thead th { position: sticky; top: 0; background: var(--white); }
+
+/* ---------- Ad landing pages ---------- */
+
+.ad-hero h1 { max-width: 860px; font-size: clamp(2.4rem, 5.5vw, 4rem); }
+.promises.three { grid-template-columns: repeat(3, 1fr); }
+.sticky-cta.single { grid-template-columns: 1fr; }
+.sticky-cta.hidden { display: none; }
+
+@media (max-width: 760px) {
+  .promises.three { grid-template-columns: 1fr; }
+}
+#qualify { scroll-margin-top: 56px; }

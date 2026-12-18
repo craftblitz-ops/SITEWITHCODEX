@@ -84,3 +84,12 @@ if (reviewDialog && reviewForm) {
     });
   });
 }
+
+// Hide the mobile sticky button while the qualifying form is on screen
+const stickyCta = document.getElementById("stickyCta");
+const qualify = document.getElementById("qualify");
+if (stickyCta && qualify && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    stickyCta.classList.toggle("hidden", entry.isIntersecting);
+  }).observe(qualify);
+}
