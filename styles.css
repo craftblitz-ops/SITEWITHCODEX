@@ -1147,3 +1147,52 @@ dialog.sheet::backdrop {
   .lp-body .site-footer { padding-bottom: 96px; }
   .whatsapp-float { bottom: 16px; right: 16px; }
 }
+
+/* ---------- Get a quote (step form) ---------- */
+
+.quote-wrap { min-height: 70vh; padding-top: var(--space-7); }
+
+.quote-progress {
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.quote-progress div {
+  height: 100%;
+  width: 0;
+  background: var(--primary);
+  transition: width 0.35s ease;
+}
+
+.quote-step { font-size: 0.85rem; color: var(--muted); margin: var(--space-2) 0 var(--space-5); }
+
+.quote-title { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: var(--space-2); }
+
+.choices { display: grid; gap: var(--space-1); margin-top: var(--space-3); }
+
+.choice { position: relative; cursor: pointer; display: block; }
+
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+
+.choice span {
+  display: block;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 1.05rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.choice:hover span { border-color: #C7C7CC; }
+.choice input:checked + span { border-color: var(--primary); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--primary); }
+.choice input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.quote-error { color: #B42318; font-size: 0.9rem; min-height: 1.4em; margin: var(--space-2) 0 0; }
+
+.quote-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
