@@ -45,6 +45,13 @@ window.FUNNEL = {
      To make an answer disqualify someone, add  disqualify: true
      To stop it disqualifying, delete  disqualify: true  (and the comma before it). */
   questions: [
+    { id: "contact", title: "First, where can we reach you?", hint: "So we can get back to you. We don't share it.", type: "fields", fields: [
+      { name: "name", label: "Your name", type: "text", autocomplete: "name" },
+      { name: "agency", label: "Agency name", type: "text", autocomplete: "organization" },
+      { name: "city", label: "City", type: "text", autocomplete: "address-level2" },
+      { name: "phone", label: "WhatsApp number", type: "tel", autocomplete: "tel", pattern: "^[+0-9 ]{10,15}$" },
+      { name: "email", label: "Email", type: "email", autocomplete: "email" } ] },
+
     { id: "work", title: "What does your agency do?", type: "choice", options: [
       { label: "Social media / performance marketing", score: 2 },
       { label: "Design or branding", score: 2 },
@@ -99,14 +106,8 @@ window.FUNNEL = {
       { label: "Just exploring", score: 0, disqualify: true } ] },
 
     { id: "context", title: "Anything else we should know?", hint: "You can skip this. A line or two is fine.", type: "text", optional: true,
-      placeholder: "e.g. We have 6 retainer clients and two in the US." },
+      placeholder: "e.g. We have 6 retainer clients and two in the US." }
 
-    { id: "contact", title: "Where can we reach you?", type: "fields", fields: [
-      { name: "name", label: "Your name", type: "text", autocomplete: "name" },
-      { name: "agency", label: "Agency name", type: "text", autocomplete: "organization" },
-      { name: "city", label: "City", type: "text", autocomplete: "address-level2" },
-      { name: "phone", label: "WhatsApp number", type: "tel", autocomplete: "tel", pattern: "^[+0-9 ]{10,15}$" },
-      { name: "email", label: "Email", type: "email", autocomplete: "email" } ] }
   ],
 
   /* ---- 4. MESSAGES ---------------------------------------------------------- */

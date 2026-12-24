@@ -88,7 +88,7 @@
       const out = {};
       for (const f of q.fields) {
         const el = form.querySelector(`[name="${f.name}"]`);
-        if (!el.checkValidity() || !el.value.trim()) { el.focus(); return `Please enter a valid ${f.label.toLowerCase()}.`; }
+        if (!el.checkValidity() || !el.value.trim()) { el.focus(); return `Please check: ${f.label}.`; }
         out[f.name] = el.value.trim();
       }
       answers[q.id] = out;
@@ -111,7 +111,7 @@
     const fields = {
       "Lead ID": leadId,
       "Status": status,
-      "Grade": grade(),
+      "Grade": status.startsWith("In progress") ? "" : grade(),
       "Name": c.name, "Agency": c.agency, "City": c.city, "Phone": c.phone, "Email": c.email,
     };
     for (const q of QUESTIONS) {
