@@ -10,6 +10,16 @@
   let i = 0;
   let firstRender = true;
 
+  // One ID per visitor, so every answer updates the same row in the sheet
+  const leadId = (() => {
+    try {
+      let v = sessionStorage.getItem("leadId");
+      if (!v) { v = "L" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(); sessionStorage.setItem("leadId", v); }
+      return v;
+    } catch (e) { return "L" + Date.now().toString(36).toUpperCase(); }
+  })();
+  const params = new URLSearchParams(location.search);
+
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   function scrollToForm() {
@@ -90,7 +100,33 @@
     const err = collect();
     if (err) { $("qError").textContent = err; return; }
     i++;
+    if (i < QUESTIONS.length) save(`In progress (${i}/${QUESTIONS.length})`);
     render();
+  }
+
+  // Send everything answered so far to the Google Sheet (if set up)
+  function save(status) {
+    if (!C.sheetUrl) return;
+    const c = answers.contact || {};
+    const fields = {
+      "Lead ID": leadId,
+      "Status": status,
+      "Grade": grade(),
+      "Name": c.name, "Agency": c.agency, "City": c.city, "Phone": c.phone, "Email": c.email,
+    };
+    for (const q of QUESTIONS) {
+      if (q.type === "fields") continue;
+      const a = answers[q.id];
+      fields[q.title] = Array.isArray(a) ? a.join(", ") : a;
+    }
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach((k) => { if (params.get(k)) fields[k] = params.get(k); });
+    if (params.get("fbclid")) fields["From ad"] = "Meta";
+    else if (params.get("gclid")) fields["From ad"] = "Google";
+    fields["Page"] = location.pathname;
+    try {
+      fetch(C.sheetUrl, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fields }) });
+    } catch (e) { /* saving must never block the form */ }
   }
 
   function chosenOptions() {
@@ -123,6 +159,9 @@
   function message() {
     const c = answers.contact || {};
     const who = [c.agency, c.city].filter(Boolean).join(", ");
+    if (C.sheetUrl) {
+      return `Hi, I'm ${c.name || ""}${who ? ` (${who})` : ""}. I just answered the questions on your website. I'd like to talk.\nRef: ${leadId}`;
+    }
     const lines = [`Hi, I'm ${c.name || ""}${who ? ` (${who})` : ""}. I watched your video and answered your questions:`, ""];
     for (const q of QUESTIONS) {
       if (q.type === "fields") continue;
@@ -132,7 +171,7 @@
     }
     if (c.phone) lines.push("", `WhatsApp: ${c.phone}`);
     if (c.email) lines.push(`Email: ${c.email}`);
-    lines.push(`Ref: ${grade()}-${Date.now().toString(36).toUpperCase()}`);
+    lines.push(`Ref: ${leadId}`);
     return lines.join("\n");
   }
 
@@ -141,7 +180,10 @@
     $("qBack").style.visibility = "visible";
     $("qNext").style.display = "none";
 
-    if (isDisqualified()) {
+    const out = isDisqualified();
+    save(out ? "Not a fit" : "Qualified");
+
+    if (out) {
       $("qStep").textContent = "Result";
       $("qScreen").innerHTML = `
         <h3 class="quote-title">${esc(C.disqualifiedTitle)}</h3>
@@ -165,7 +207,7 @@
         <a class="btn" target="_blank" rel="noopener" href="${wa}">Send on WhatsApp</a>
         ${call}
       </div>
-      <details class="faq-item" style="margin-top: var(--space-4);"><summary>Review your answers</summary><p style="white-space:pre-line;">${esc(msg.split("\nRef:")[0])}</p></details>`;
+      ${C.sheetUrl ? `<p class="muted" style="font-size:0.9rem;">Your answers are saved. You don't need to type them again.</p>` : `<details class="faq-item" style="margin-top: var(--space-4);"><summary>Review your answers</summary><p style="white-space:pre-line;">${esc(msg.split("\nRef:")[0])}</p></details>`}`;
     scrollToForm();
   }
 

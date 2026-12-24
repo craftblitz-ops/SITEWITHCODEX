@@ -26,6 +26,14 @@ window.FUNNEL = {
   phoneNumber: "+919232111200",
   bookingLink: "",
 
+  /* ---- 2b. SAVE ANSWERS TO GOOGLE SHEET ------------------------------------
+     Paste the "Web app URL" from the Google Sheet's Apps Script here
+     (see setup/google-sheet-script.gs for the 3-minute setup).
+     Every visitor gets one row. It updates after each answer, so you also
+     see people who stopped halfway or were not a fit.
+     Leave it empty ("") and nothing is saved; answers go in the WhatsApp text. */
+  sheetUrl: "",
+
   /* ---- 3. QUESTIONS --------------------------------------------------------
      Each question is one screen.
        type: "choice" = pick one, "multi" = pick several,
