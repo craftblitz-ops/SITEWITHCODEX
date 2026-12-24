@@ -111,7 +111,7 @@ window.FUNNEL = {
 
   /* ---- 4. MESSAGES ---------------------------------------------------------- */
   qualifiedTitle: "You're a fit. Let's talk.",
-  qualifiedText: "Send us your answers on WhatsApp, or talk to us now. We reply in less than 1 hour.",
+  qualifiedText: "We have your answers. Message us on WhatsApp or call us to talk now. We reply in less than 1 hour.",
   disqualifiedTitle: "Thanks for your answers.",
   disqualifiedText: "Right now, we may not be the best fit for you. Thank you for your time."
 };

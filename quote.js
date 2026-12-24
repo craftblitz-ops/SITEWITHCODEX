@@ -204,10 +204,10 @@
       <h3 class="quote-title">${esc(C.qualifiedTitle)}</h3>
       <p class="muted">${esc(C.qualifiedText)}</p>
       <div class="send-options">
-        <a class="btn" target="_blank" rel="noopener" href="${wa}">Send on WhatsApp</a>
+        <a class="btn" target="_blank" rel="noopener" href="${wa}">${C.sheetUrl ? "Chat on WhatsApp" : "Send on WhatsApp"}</a>
         ${call}
       </div>
-      ${C.sheetUrl ? `<p class="muted" style="font-size:0.9rem;">Your answers are saved. You don't need to type them again.</p>` : `<details class="faq-item" style="margin-top: var(--space-4);"><summary>Review your answers</summary><p style="white-space:pre-line;">${esc(msg.split("\nRef:")[0])}</p></details>`}`;
+      ${C.sheetUrl ? "" : `<details class="faq-item" style="margin-top: var(--space-4);"><summary>Review your answers</summary><p style="white-space:pre-line;">${esc(msg.split("\nRef:")[0])}</p></details>`}`;
     scrollToForm();
   }
 
