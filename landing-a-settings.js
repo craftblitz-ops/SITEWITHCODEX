@@ -88,7 +88,7 @@ window.FUNNEL = {
     { id: "when", title: "When would you like to start?", type: "choice", options: [
       { label: "This month", score: 3 },
       { label: "Next month", score: 2 },
-      { label: "Just exploring", score: 0 } ] },
+      { label: "Just exploring", score: 0, disqualify: true } ] },
 
     { id: "context", title: "Anything else we should know?", hint: "You can skip this. A line or two is fine.", type: "text", optional: true,
       placeholder: "e.g. We have 6 retainer clients and two in the US." },
