@@ -1219,3 +1219,47 @@ dialog.sheet::backdrop {
 .feature-num { color: var(--accent); }
 .price, .hero-number { color: var(--primary); }
 .promises div { border-top-color: var(--primary); }
+
+/* ---------- Funnel (landing-a) ---------- */
+
+.funnel-steps {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-5) auto 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.funnel-steps li { display: flex; align-items: center; gap: 8px; }
+
+.funnel-steps span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--butter);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.vsl {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.quote-title { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+.center h1 { margin-left: auto; margin-right: auto; }
