@@ -16,7 +16,23 @@
 
    If you edit this script later: Deploy → Manage deployments → pencil icon →
    Version: "New version" → Deploy. The URL stays the same.
+   (If Google asks for a new permission, e.g. to send email, click Allow.)
    ========================================================================== */
+
+/* ---- PHONE ALERTS FOR NEW LEADS ----------------------------------------------
+   You get an alert when someone fills in their contact details (a new lead),
+   and another when they finish the questions (Qualified / Not a fit).
+
+   EMAIL: true  → emails the Google account that owns this script.
+                  Turn on Gmail notifications on your iPhone to see it at once.
+   NTFY_TOPIC   → instant push to the free "ntfy" iPhone app.
+                  1. Install "ntfy" from the App Store.
+                  2. Tap +, type a long secret name (e.g. raco-leads-7Hq29xLm), Subscribe.
+                  3. Paste the same name below, between the quote marks.
+                  Keep the name secret: anyone who knows it can read the alerts.
+                  Leave it "" to switch push off. */
+const EMAIL_ALERTS = true;
+const NTFY_TOPIC = "";
 
 const SHEET_NAME = "Leads";
 const FIXED = ["Lead ID", "First seen", "Last updated"];
@@ -51,6 +67,7 @@ function doPost(e) {
       if (hit) row = hit.getRow();
     }
     const now = new Date();
+    const isNew = row === -1;
     let values;
     if (row === -1) {
       row = last + 1;
@@ -72,13 +89,60 @@ function doPost(e) {
       values[col] = v;
     });
 
+    const prevStatus = String(sh.getLastRow() >= row && !isNew ? sh.getRange(row, headers.indexOf("Status") + 1).getValue() : "");
     sh.getRange(row, 1, 1, headers.length).setValues([values]);
+
+    // Alerts: new lead, and when they finish
+    const status = String(fields["Status"] || "");
+    const finished = status && status.indexOf("In progress") !== 0;
+    if (isNew) alert("New lead", fields, ss);
+    else if (finished && prevStatus.indexOf("In progress") === 0) alert(status, fields, ss);
+
     return reply("ok");
   } catch (err) {
     return reply("error");
   } finally {
     lock.releaseLock();
   }
+}
+
+function alert(kind, f, ss) {
+  const name = f["Name"] || "Someone";
+  const who = [f["Agency"], f["City"]].filter(String).join(", ");
+  const phone = String(f["Phone"] || "");
+  let digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) digits = "91" + digits;
+  const grade = f["Grade"] ? " (" + f["Grade"] + ")" : "";
+  const title = kind + grade + ": " + name + (who ? " – " + who : "");
+  const wa = digits ? "https://wa.me/" + digits : "";
+  const lines = [title, "Phone: " + (phone || "-"), "Email: " + (f["Email"] || "-")];
+  if (f["From ad"]) lines.push("From ad: " + f["From ad"]);
+  lines.push("Lead ID: " + f["Lead ID"], "", "Sheet: " + ss.getUrl());
+
+  if (EMAIL_ALERTS) {
+    try {
+      const html = "<p><b>" + esc(title) + "</b></p><p>Phone: " + esc(phone || "-") + "<br>Email: " + esc(f["Email"] || "-") + "</p>" +
+        (digits ? "<p><a href=\"" + wa + "\">Chat on WhatsApp</a> &nbsp;·&nbsp; <a href=\"tel:+" + digits + "\">Call</a></p>" : "") +
+        "<p><a href=\"" + ss.getUrl() + "\">Open the leads sheet</a></p>";
+      MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: title, body: lines.join("\n"), htmlBody: html });
+    } catch (e) {}
+  }
+  if (NTFY_TOPIC) {
+    try {
+      const msg = { topic: NTFY_TOPIC, title: title, message: lines.slice(1).join("\n"), priority: 4, tags: ["telephone_receiver"] };
+      if (wa) { msg.click = wa; msg.actions = [{ action: "view", label: "WhatsApp", url: wa }, { action: "view", label: "Call", url: "tel:+" + digits }]; }
+      UrlFetchApp.fetch("https://ntfy.sh/", { method: "post", contentType: "application/json", payload: JSON.stringify(msg), muteHttpExceptions: true });
+    } catch (e) {}
+  }
+}
+
+function esc(t) {
+  return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+}
+
+// Run this once from the editor (select "testAlert" → Run) to check alerts work.
+function testAlert() {
+  alert("Test lead", { "Name": "Test", "Agency": "Demo Agency", "City": "Raipur", "Phone": "+91 92321 11200", "Email": "test@example.com", "Lead ID": "TEST" }, SpreadsheetApp.getActiveSpreadsheet());
 }
 
 function doGet() {
