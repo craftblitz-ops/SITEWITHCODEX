@@ -132,7 +132,7 @@ function alert(kind, f, ss) {
 
 // Push to the ntfy app. Returns what ntfy replied, e.g. "200 ..." = sent.
 function sendPush(title, message, link) {
-  const topic = String(NTFY_TOPIC).trim();
+  const topic = String(NTFY_TOPIC).trim().replace(/^(https?:\/\/)?ntfy\.sh\//i, "");  // "ntfy.sh/name" also works
   const headers = {
     "Title": "=?UTF-8?B?" + Utilities.base64Encode(title, Utilities.Charset.UTF_8) + "?=",
     "Priority": "high",
