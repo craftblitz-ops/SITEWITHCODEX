@@ -32,7 +32,7 @@ window.FUNNEL = {
      Every visitor gets one row. It updates after each answer, so you also
      see people who stopped halfway or were not a fit.
      Leave it empty ("") and nothing is saved; answers go in the WhatsApp text. */
-  sheetUrl: "",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbzPGKBHeHn14oWRf_i7mlfYzZs5MozbQ_AzthqZ25olnTrO7fUly-moq1U60LQ1qpczjQ/exec",
 
   /* ---- 3. QUESTIONS --------------------------------------------------------
      Each question is one screen.
