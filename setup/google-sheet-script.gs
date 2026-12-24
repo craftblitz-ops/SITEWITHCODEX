@@ -127,12 +127,28 @@ function alert(kind, f, ss) {
       MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: title, body: lines.join("\n"), htmlBody: html });
     } catch (e) {}
   }
-  if (NTFY_TOPIC) {
-    try {
-      const msg = { topic: NTFY_TOPIC, title: title, message: lines.slice(1).join("\n"), priority: 4, tags: ["telephone_receiver"] };
-      if (wa) { msg.click = wa; msg.actions = [{ action: "view", label: "WhatsApp", url: wa }, { action: "view", label: "Call", url: "tel:+" + digits }]; }
-      UrlFetchApp.fetch("https://ntfy.sh/", { method: "post", contentType: "application/json", payload: JSON.stringify(msg), muteHttpExceptions: true });
-    } catch (e) {}
+  if (NTFY_TOPIC) sendPush(title, lines.slice(1).join("\n"), wa);
+}
+
+// Push to the ntfy app. Returns what ntfy replied, e.g. "200 ..." = sent.
+function sendPush(title, message, link) {
+  const topic = String(NTFY_TOPIC).trim();
+  const headers = {
+    "Title": "=?UTF-8?B?" + Utilities.base64Encode(title, Utilities.Charset.UTF_8) + "?=",
+    "Priority": "high",
+    "Tags": "telephone_receiver"
+  };
+  if (link) { headers["Click"] = link; headers["Actions"] = "view, WhatsApp, " + link; }
+  try {
+    const res = UrlFetchApp.fetch("https://ntfy.sh/" + encodeURIComponent(topic), {
+      method: "post", payload: Utilities.newBlob(message, "text/plain; charset=utf-8").getBytes(),
+      headers: headers, muteHttpExceptions: true });
+    const out = res.getResponseCode() + " " + res.getContentText().slice(0, 200);
+    console.log("ntfy topic '" + topic + "' replied: " + out);
+    return out;
+  } catch (e) {
+    console.log("ntfy could not be reached: " + e);
+    return "error " + e;
   }
 }
 
@@ -142,6 +158,7 @@ function esc(t) {
 
 // Run this once from the editor (select "testAlert" → Run) to check alerts work.
 function testAlert() {
+  if (!String(NTFY_TOPIC).trim()) console.log("NTFY_TOPIC is empty, so no push is sent. Put your ntfy topic name in it and Save.");
   alert("Test lead", { "Name": "Test", "Agency": "Demo Agency", "City": "Raipur", "Phone": "+91 92321 11200", "Email": "test@example.com", "Lead ID": "TEST" }, SpreadsheetApp.getActiveSpreadsheet());
 }
 
