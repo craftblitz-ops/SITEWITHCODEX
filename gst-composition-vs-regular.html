@@ -135,8 +135,8 @@
                 <dl>
                   <div><dt>GST absorbed on sales to consumers</dt><dd id="rAbsorbed"></dd></div>
                   <div><dt>GST on purchases</dt><dd>Claimed back</dd></div>
-                  <div><dt>Unused input credit</dt><dd id="rUnused"></dd></div>
                   <div><dt><strong>Yearly cost to you</strong></dt><dd id="rTotal"></dd></div>
+                  <div><dt>Credit carried forward (not a cost)</dt><dd id="rUnused"></dd></div>
                   <div><dt>Returns</dt><dd>GSTR-1 + GSTR-3B (monthly or quarterly)</dd></div>
                 </dl>
               </div>
@@ -197,8 +197,9 @@
         const absorbed = b2cSales * r / (1 + r);
         const outputGst = b2b * T * r + absorbed;
         const itc = P * pr;
+        // Credit left over is carried forward to next year: it is not a cost
         const unused = Math.max(0, itc - outputGst);
-        const rTotal = absorbed + unused;
+        const rTotal = absorbed;
 
         $("cRate").textContent = (s.rate * 100) + "%";
         $("cTax").textContent = inr(cTax);
@@ -243,7 +244,8 @@
           notes.push(`${Math.round(b2b * 100)}% of your sales go to businesses. In composition, they can't get GST back on your bills. Some may pick someone else.`);
         }
         if (unused > 0) {
-          notes.push(`In regular, about ${inr(unused)} of GST credit is not used this year. It moves to next year. It is not lost.`);
+          notes.push(`In regular, about ${inr(unused)} of GST credit is left over this year. It moves to next year. It is not lost, so it is not counted as a cost.`);
+          if (P > T) notes.push("Your purchases are more than your sales. If this happens every year, the extra credit can stay unused for a long time. Talk to us if that's you.");
         }
         notes.push("In composition, you give a bill of supply, not a tax invoice. It can't show GST.");
         $("notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
