@@ -240,7 +240,7 @@
     <form class="sheet-body" id="reviewForm" method="dialog">
       <button type="button" class="sheet-close" data-review-close aria-label="Close">×</button>
       <h3 id="reviewTitle" style="font-size:1.5rem;">Add a review</h3>
-      <p class="muted" style="font-size:0.95rem;">Tell us how we did. Then pick how to send it.</p>
+      <p class="muted" style="font-size:0.95rem;">Tell us how we did. It comes straight to our team.</p>
 
       <div class="field">
         <label>Rating</label>
@@ -275,12 +275,18 @@
         </select>
       </div>
 
+      <p class="quote-error" id="rvError" role="alert"></p>
       <div class="send-options">
-        <button type="button" class="btn" data-review-send="whatsapp">Send on WhatsApp</button>
-        <button type="button" class="btn btn-secondary" data-review-send="email">Send by email</button>
+        <button type="submit" class="btn" id="rvSend">Send review</button>
       </div>
-      <p class="form-note">It opens in WhatsApp or email. You can check it before you send.</p>
     </form>
+    <div class="sheet-body sheet-done" id="reviewDone" hidden>
+      <button type="button" class="sheet-close" data-review-close aria-label="Close">×</button>
+      <div class="done-tick" aria-hidden="true">✓</div>
+      <h3 style="font-size:1.5rem;">Thank you!</h3>
+      <p class="muted">We got your review. It means a lot to our team.</p>
+      <div class="send-options"><button type="button" class="btn btn-secondary" data-review-close>Close</button></div>
+    </div>
   </dialog>
 
   <footer class="site-footer">

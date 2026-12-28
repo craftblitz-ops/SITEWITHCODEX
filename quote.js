@@ -24,6 +24,11 @@
 
   function scrollToForm() {
     if (firstRender) { firstRender = false; return; }
+    // Fade the new question in
+    const screen = $("qScreen");
+    screen.classList.remove("quote-step-in");
+    void screen.offsetWidth;
+    screen.classList.add("quote-step-in");
     const top = $("qBar").getBoundingClientRect().top;
     if (top < 0 || top > window.innerHeight * 0.4) $("qBar").scrollIntoView({ behavior: "smooth", block: "start" });
   }

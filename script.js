@@ -31,13 +31,20 @@ document.addEventListener("click", () => {
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
-// Add a review
+// Add a review → saved to the Google Sheet ("Reviews" tab) and emailed to us.
+// Same web app address as sheetUrl in landing-a-settings.js.
+const FORM_ENDPOINT = (window.FUNNEL && window.FUNNEL.sheetUrl) ||
+  "https://script.google.com/macros/s/AKfycbzPGKBHeHn14oWRf_i7mlfYzZs5MozbQ_AzthqZ25olnTrO7fUly-moq1U60LQ1qpczjQ/exec";
+
 const reviewDialog = document.getElementById("reviewDialog");
 const reviewForm = document.getElementById("reviewForm");
+const reviewDone = document.getElementById("reviewDone");
 
 if (reviewDialog && reviewForm) {
+  const showForm = () => { reviewForm.hidden = false; if (reviewDone) reviewDone.hidden = true; };
+
   document.querySelectorAll("[data-review-open]").forEach((btn) => {
-    btn.addEventListener("click", () => reviewDialog.showModal());
+    btn.addEventListener("click", () => { showForm(); reviewDialog.showModal(); });
   });
 
   reviewDialog.querySelectorAll("[data-review-close]").forEach((btn) => {
@@ -49,39 +56,41 @@ if (reviewDialog && reviewForm) {
     if (event.target === reviewDialog) reviewDialog.close();
   });
 
-  reviewForm.querySelectorAll("[data-review-send]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (!reviewForm.reportValidity()) return;
+  reviewForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!reviewForm.reportValidity()) return;
 
-      const data = new FormData(reviewForm);
-      const rating = Number(data.get("rating"));
-      const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
-      const business = data.get("business").trim();
+    const data = new FormData(reviewForm);
+    const review = {
+      rating: Number(data.get("rating")),
+      name: data.get("name").trim(),
+      business: data.get("business").trim(),
+      review: data.get("review").trim(),
+      publish: data.get("publish"),
+      page: location.pathname,
+    };
 
-      const message = [
-        "New review for R. Agrawal & Co.",
-        "",
-        `Rating: ${stars} (${rating}/5)`,
-        `Name: ${data.get("name").trim()}`,
-        business ? `Business: ${business}` : null,
-        `Show on website: ${data.get("publish")}`,
-        "",
-        data.get("review").trim(),
-      ]
-        .filter((line) => line !== null)
-        .join("\n");
+    const sendBtn = document.getElementById("rvSend");
+    const error = document.getElementById("rvError");
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending…";
+    if (error) error.textContent = "";
 
-      if (btn.dataset.reviewSend === "whatsapp") {
-        window.open(`https://wa.me/919232111200?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-      } else {
-        window.location.href =
-          `mailto:businessrahul.1191@gmail.com?subject=${encodeURIComponent("Review for R. Agrawal & Co.")}` +
-          `&body=${encodeURIComponent(message)}`;
-      }
-
-      reviewDialog.close();
+    try {
+      await fetch(FORM_ENDPOINT, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type: "review", review }),
+      });
       reviewForm.reset();
-    });
+      reviewForm.hidden = true;
+      if (reviewDone) reviewDone.hidden = false;
+    } catch (e) {
+      if (error) error.textContent = "Could not send. Please check your internet and try again.";
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send review";
+    }
   });
 }
 
@@ -93,3 +102,38 @@ if (stickyCta && qualify && "IntersectionObserver" in window) {
     stickyCta.classList.toggle("hidden", entry.isIntersecting);
   }).observe(qualify);
 }
+
+// ---------- Gentle animations ----------
+// Sections fade up as they scroll into view. Skipped for people who ask for less motion.
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const SEL = [
+    ".section-head", ".section > .container > h2", ".section > .container > .section-label",
+    ".cards > *", ".promises > div", ".contact-card", ".faq-item", ".panel", ".cta-box",
+    ".split > *", ".offer", ".loss-box", ".comparison-table", ".promise-box", ".vsl", ".reviews-foot",
+  ].join(",");
+  const targets = document.querySelectorAll(SEL);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("in");
+      io.unobserve(el);
+      // Once it has arrived, hand back to the normal hover effects
+      setTimeout(() => { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; }, 1200);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+  targets.forEach((el) => {
+    // Leave anything already on screen alone, so nothing flickers on load
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    // Cards in a row come in one after another
+    const n = Math.min([...el.parentElement.children].filter((c) => c.matches(SEL)).indexOf(el), 3);
+    if (n > 0) el.style.transitionDelay = n * 90 + "ms";
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+})();

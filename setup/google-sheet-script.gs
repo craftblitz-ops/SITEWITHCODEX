@@ -42,6 +42,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const data = JSON.parse(e.postData.contents);
+    if (data.type === "review") return saveReview(data.review || {});
     const fields = data.fields || {};
     const id = String(fields["Lead ID"] || "").slice(0, 40);
     if (!id) return reply("missing id");
@@ -108,7 +109,7 @@ function doPost(e) {
 
 function alert(kind, f, ss) {
   const name = f["Name"] || "Someone";
-  const who = [f["Agency"], f["City"]].filter(String).join(", ");
+  const who = [f["Agency"], f["City"]].filter(Boolean).join(", ");
   const phone = String(f["Phone"] || "");
   let digits = phone.replace(/\D/g, "");
   if (digits.length === 10) digits = "91" + digits;
@@ -150,6 +151,38 @@ function sendPush(title, message, link) {
     console.log("ntfy could not be reached: " + e);
     return "error " + e;
   }
+}
+
+// "Add a review" on the website → "Reviews" tab + email
+function saveReview(r) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName("Reviews") || ss.insertSheet("Reviews");
+  const headers = ["Date", "Rating", "Name", "Business", "Show on website?", "Review", "Page"];
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight("bold");
+    sh.setFrozenRows(1);
+  }
+  const clean = function (v, max) {
+    v = String(v === undefined || v === null ? "" : v).slice(0, max || 300);
+    return /^[=+\-@]/.test(v) ? "'" + v : v;
+  };
+  const rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
+  sh.appendRow([new Date(), rating, clean(r.name), clean(r.business), clean(r.publish), clean(r.review, 3000), clean(r.page)]);
+
+  if (EMAIL_ALERTS) {
+    try {
+      const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+      const title = "New review " + stars + " from " + (r.name || "someone");
+      const html = "<p><b>" + esc(title) + "</b></p>" +
+        "<p>" + esc(r.business || "") + "</p>" +
+        "<blockquote>" + esc(r.review || "").replace(/\n/g, "<br>") + "</blockquote>" +
+        "<p>Show on website: " + esc(r.publish || "-") + "</p>" +
+        "<p><a href=\"" + ss.getUrl() + "\">Open the Reviews tab</a></p>";
+      MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: title, htmlBody: html,
+        body: [title, r.business || "", "", r.review || "", "", "Show on website: " + (r.publish || "-")].join("\n") });
+    } catch (e) {}
+  }
+  return reply("ok");
 }
 
 function esc(t) {
