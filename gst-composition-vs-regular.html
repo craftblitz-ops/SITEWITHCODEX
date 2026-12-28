@@ -67,7 +67,7 @@
           </div>
 
           <div class="field">
-            <label for="turnover">Annual sales (turnover)</label>
+            <label for="turnover">Annual sales (before GST)</label>
             <div class="input-prefix"><span>₹</span><input id="turnover" type="number" min="0" step="10000" value="4000000" inputmode="numeric"></div>
             <span class="hint" id="turnoverWords"></span>
           </div>
@@ -75,16 +75,11 @@
           <div class="field">
             <label for="outRate">GST rate on your sales (regular scheme)</label>
             <select id="outRate">
+              <option value="0">0%</option>
               <option value="0.05">5%</option>
               <option value="0.18" selected>18%</option>
               <option value="0.40">40%</option>
             </select>
-          </div>
-
-          <div class="field">
-            <label for="b2b">Share of sales to GST-registered businesses: <strong id="b2bOut">30%</strong></label>
-            <input id="b2b" type="range" min="0" max="100" step="5" value="30">
-            <span class="hint">Business buyers get back the GST you charge. In composition, they can't.</span>
           </div>
 
           <div class="field-row">
@@ -100,6 +95,30 @@
                 <option value="0.18" selected>18%</option>
                 <option value="0.40">40%</option>
               </select>
+            </div>
+          </div>
+
+          <h3 style="margin-top: var(--space-4);">Return filing cost</h3>
+
+          <div class="field">
+            <label>Regular scheme: how often will you file?</label>
+            <div class="segmented">
+              <input type="radio" name="freq" id="fQ" value="4" checked><label for="fQ">Quarterly</label>
+              <input type="radio" name="freq" id="fM" value="12"><label for="fM">Monthly</label>
+            </div>
+            <span class="hint" id="freqHint"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="feeComp">Composition: fee per return</label>
+              <div class="input-prefix"><span>₹</span><input id="feeComp" type="number" min="0" step="100" value="1000" inputmode="numeric"></div>
+              <span class="hint">4 quarterly + 1 yearly = 5 returns</span>
+            </div>
+            <div class="field">
+              <label for="feeReg">Regular: fee per return</label>
+              <div class="input-prefix"><span>₹</span><input id="feeReg" type="number" min="0" step="100" value="1500" inputmode="numeric"></div>
+              <span class="hint" id="feeRegHint"></span>
             </div>
           </div>
 
@@ -122,23 +141,24 @@
                 <span class="badge" id="compBadge"></span>
                 <h3>Composition</h3>
                 <dl>
-                  <div><dt>Tax rate on sales</dt><dd id="cRate"></dd></div>
-                  <div><dt>Tax paid from your pocket</dt><dd id="cTax"></dd></div>
-                  <div><dt>GST on purchases (not claimable)</dt><dd id="cLost"></dd></div>
-                  <div><dt><strong>Yearly cost to you</strong></dt><dd id="cTotal"></dd></div>
-                  <div><dt>Returns</dt><dd>CMP-08 quarterly + GSTR-4 yearly</dd></div>
+                  <div><dt>Composition tax (<span id="cRate"></span> of sales)</dt><dd id="cTax"></dd></div>
+                  <div><dt>GST on purchases (becomes cost)</dt><dd id="cLost"></dd></div>
+                  <div><dt>Return cost (<span id="cReturns"></span>)</dt><dd id="cFees"></dd></div>
+                  <div><dt><strong>Total yearly cost</strong></dt><dd id="cTotal"></dd></div>
                 </dl>
               </div>
               <div class="option" id="optReg">
                 <span class="badge" id="regBadge"></span>
                 <h3>Regular</h3>
                 <dl>
-                  <div><dt>GST absorbed on sales to consumers</dt><dd id="rAbsorbed"></dd></div>
-                  <div><dt>GST on purchases</dt><dd>Claimed back</dd></div>
-                  <div><dt><strong>Yearly cost to you</strong></dt><dd id="rTotal"></dd></div>
-                  <div><dt>Credit carried forward (not a cost)</dt><dd id="rUnused"></dd></div>
-                  <div><dt>Returns</dt><dd>GSTR-1 + GSTR-3B (monthly or quarterly)</dd></div>
+                  <div><dt>GST on your sales (<span id="rRate"></span>)</dt><dd id="rOut"></dd></div>
+                  <div><dt>Less: input credit used</dt><dd id="rItc"></dd></div>
+                  <div><dt>GST payable in cash</dt><dd id="rPay"></dd></div>
+                  <div><dt>Return cost (<span id="rReturns"></span>)</dt><dd id="rFees"></dd></div>
+                  <div><dt><strong>Total yearly cost</strong></dt><dd id="rTotal"></dd></div>
+                  <div><dt>Credit carried forward</dt><dd id="rUnused"></dd></div>
                 </dl>
+
               </div>
             </div>
 
@@ -148,8 +168,9 @@
           <div class="panel" style="margin-top: var(--space-3);">
             <h3>Methodology</h3>
             <ul class="notes" style="margin-top:0;">
-              <li><strong>Composition:</strong> You pay a small, flat tax on your sales. It comes from your pocket. You can't add GST to your bills. You can't get back GST you paid when you buy.</li>
-              <li><strong>Regular:</strong> Business buyers pay GST on top and get it back. So it costs you nothing. For other buyers, we think your price stays the same, so the GST comes out of it. GST you pay when you buy is taken off the GST you owe.</li>
+              <li><strong>Composition:</strong> You pay a flat tax on your sales (1%, 5% or 6%). GST you pay on purchases can't be claimed, so it becomes a cost. You file CMP-08 every quarter and GSTR-4 once a year.</li>
+              <li><strong>Regular:</strong> GST on your sales, less the GST you paid on purchases (input credit). You pay only the extra in cash. If your credit is more than your GST, the rest moves to next year. You file GSTR-1 and GSTR-3B every month, or every quarter (QRMP, if sales are up to ₹5 crore).</li>
+              <li><strong>Basis:</strong> this compares only the GST you pay and your filing cost. Sales are taken before GST.</li>
               <li>Rates: 1% for makers and shops, 5% for restaurants, 6% for services. Limits: ₹1.5 crore for goods and restaurants (₹75 lakh in special category states), ₹50 lakh for services.</li>
               <li>This is a guess to help you pick. It does not cover every rule. <a href="index.html#contact" style="color:var(--primary); text-decoration:underline;">Talk to the team</a> before you switch.</li>
             </ul>
@@ -178,39 +199,55 @@
         const s = SCHEMES[type];
         const T = Math.max(0, +$("turnover").value || 0);
         const r = +$("outRate").value;
-        const b2b = +$("b2b").value / 100;
         const P = Math.max(0, +$("purchases").value || 0);
         const pr = +$("inRate").value;
         const interstate = $("interstate").checked;
+        const feeComp = Math.max(0, +$("feeComp").value || 0);
+        const feeReg = Math.max(0, +$("feeReg").value || 0);
 
         $("typeHint").textContent = s.hint;
         $("turnoverWords").textContent = T >= 1e5 ? "₹" + words(T) : "";
-        $("b2bOut").textContent = Math.round(b2b * 100) + "%";
 
-        // Composition
+        // Quarterly filing (QRMP) is only for sales up to ₹5 crore
+        const qrmpOk = T <= 5e7;
+        $("fQ").disabled = !qrmpOk;
+        if (!qrmpOk) $("fM").checked = true;
+        const regFilings = +document.querySelector('input[name="freq"]:checked').value;
+        $("freqHint").textContent = qrmpOk ? "Quarterly is allowed if your sales are up to ₹5 crore." : "Sales above ₹5 crore must file monthly.";
+        $("feeRegHint").textContent = regFilings === 4 ? "4 quarters, GSTR-1 + GSTR-3B" : "12 months, GSTR-1 + GSTR-3B";
+
+        // Composition: flat tax + purchase GST becomes cost + returns
         const cTax = s.rate * T;
         const cLost = P * pr;
-        const cTotal = cTax + cLost;
+        const cFees = 5 * feeComp;
+        const cTotal = cTax + cLost + cFees;
 
-        // Regular
-        const b2cSales = (1 - b2b) * T;
-        const absorbed = b2cSales * r / (1 + r);
-        const outputGst = b2b * T * r + absorbed;
+        // Regular: GST on sales, less input credit, pay the rest + returns
+        const out = T * r;
         const itc = P * pr;
-        // Credit left over is carried forward to next year: it is not a cost
-        const unused = Math.max(0, itc - outputGst);
-        const rTotal = absorbed;
+        const used = Math.min(itc, out);
+        const pay = out - used;
+        const unused = itc - used;
+        const rFees = regFilings * feeReg;
+        const rTotal = pay + rFees;
 
         $("cRate").textContent = (s.rate * 100) + "%";
         $("cTax").textContent = inr(cTax);
         $("cLost").textContent = inr(cLost);
+        $("cReturns").textContent = "5 × " + inr(feeComp);
+        $("cFees").textContent = inr(cFees);
         $("cTotal").textContent = inr(cTotal);
-        $("rAbsorbed").textContent = inr(absorbed);
-        $("rUnused").textContent = unused ? inr(unused) : "None";
+        $("rRate").textContent = Math.round(r * 100) + "%";
+        $("rOut").textContent = inr(out);
+        $("rItc").textContent = used ? "−\u00A0" + inr(used) : inr(0);
+        $("rPay").textContent = inr(pay);
+        $("rReturns").textContent = regFilings + " × " + inr(feeReg);
+        $("rFees").textContent = inr(rFees);
         $("rTotal").textContent = inr(rTotal);
+        $("rUnused").textContent = unused ? inr(unused) : "None";
 
         const reasons = [];
-        if (T > s.limit) reasons.push(`Turnover is above the ₹${words(s.limit)} limit`);
+        if (T > s.limit) reasons.push(`Sales are above the ₹${words(s.limit)} limit`);
         if (interstate) reasons.push("In composition, you can't sell to other states or other countries");
         const eligible = reasons.length === 0;
 
@@ -230,26 +267,23 @@
           $("verdictSub").textContent = reasons.join(". ") + ".";
         } else if (diff < 1) {
           $("verdict").textContent = "It's a tie.";
-          $("verdictSub").textContent = "Both cost about the same. Regular keeps business buyers happy.";
+          $("verdictSub").textContent = "Both cost about the same each year.";
         } else if (compCheaper) {
-          $("verdict").innerHTML = `Composition saves you about <span class="accent">${inr(diff)}</span> a year.`;
-          $("verdictSub").textContent = "You also file fewer forms.";
+          $("verdict").innerHTML = `Composition costs you <span class="accent">${inr(diff)}</span> less a year.`;
+          $("verdictSub").textContent = `${inr(cTotal)} a year in composition, against ${inr(rTotal)} in regular.`;
         } else {
-          $("verdict").innerHTML = `Regular saves you about <span class="accent">${inr(diff)}</span> a year.`;
-          $("verdictSub").textContent = "Mostly because you get back the GST you pay when you buy.";
+          $("verdict").innerHTML = `Regular costs you <span class="accent">${inr(diff)}</span> less a year.`;
+          $("verdictSub").textContent = `${inr(rTotal)} a year in regular, against ${inr(cTotal)} in composition.`;
         }
 
         const notes = [];
-        if (eligible && compCheaper && b2b >= 0.3) {
-          notes.push(`${Math.round(b2b * 100)}% of your sales go to businesses. In composition, they can't get GST back on your bills. Some may pick someone else.`);
-        }
         if (unused > 0) {
-          notes.push(`In regular, about ${inr(unused)} of GST credit is left over this year. It moves to next year. It is not lost, so it is not counted as a cost.`);
-          if (P > T) notes.push("Your purchases are more than your sales. If this happens every year, the extra credit can stay unused for a long time. Talk to us if that's you.");
+          notes.push(`In regular, ${inr(unused)} of input credit is left over. It moves to next year and lowers your future GST.`);
         }
-        notes.push("In composition, you give a bill of supply, not a tax invoice. It can't show GST.");
+        notes.push("In composition, you give a bill of supply, not a tax invoice. You can't charge GST on it.");
         $("notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
       }
+
 
       document.getElementById("gstForm").addEventListener("input", calc);
       calc();

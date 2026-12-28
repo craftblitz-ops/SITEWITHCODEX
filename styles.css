@@ -1334,3 +1334,4 @@ dialog.sheet[open]::backdrop { animation: fade-in 0.3s ease; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   body .reveal { opacity: 1; transform: none; }
 }
+.compare dd { white-space: nowrap; }
