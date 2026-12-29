@@ -141,27 +141,34 @@ p { margin: 0 0 var(--space-2); }
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
   white-space: nowrap;
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
 }
 
-/* Official CA India logo: ICAI's transparent PNG, unmodified */
+/* Official CA India logo, centred: ICAI's transparent PNG, unmodified */
+.logo-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
 .logo-mark {
   height: 40px;
   width: auto;
-  flex: none;
 }
 
 @media (max-width: 480px) {
-  .lp-header .logo { gap: 8px; font-size: 0.95rem; line-height: 1.2; white-space: normal; }
+  .lp-header .logo { font-size: 0.95rem; }
   .lp-header .logo-mark { height: 32px; }
-  .lp-header .btn, .lp-header-actions { flex: none; white-space: nowrap; }
-  .lp-header .nav { gap: 8px; }
+  .lp-header .btn { padding: 7px 12px; font-size: 0.75rem; white-space: nowrap; }
+  .lp-header-actions { gap: 8px; }
+  .btn-extra { display: none; }
+}
+
+@media (max-width: 350px) {
+  .lp-header .btn { padding: 7px 8px; font-size: 0.7rem; }
 }
 
 .nav-links {
@@ -1082,9 +1089,11 @@ dialog.sheet::backdrop {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 760px) {
-  body { font-size: 16px; }
-
+/* Header menu: tighten, then collapse, so links never reach the centred logo */
+@media (max-width: 1120px) {
+  .nav-links { gap: 20px; }
+}
+@media (max-width: 1000px) {
   .menu-toggle { display: block; }
 
   .nav-links {
@@ -1121,6 +1130,10 @@ dialog.sheet::backdrop {
 
   .dropdown-menu::before { display: none; }
   .dropdown-menu a span { display: none; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
 
   .hero { padding: var(--space-8) 0 var(--space-7); }
   .section { padding: var(--space-7) 0; }
