@@ -133,6 +133,9 @@ p { margin: 0 0 var(--space-2); }
   border-bottom: 1px solid var(--line);
 }
 
+/* Header runs edge to edge: same 20px margin left and right on every page */
+.container.nav { width: calc(100% - 40px); }
+
 .nav {
   display: flex;
   align-items: center;
@@ -152,7 +155,8 @@ p { margin: 0 0 var(--space-2); }
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  /* +2px: the tick overhangs on the right, so this centres the letters */
+  transform: translate(calc(-50% + 2px), -50%);
 }
 .logo-mark {
   height: 40px;
@@ -249,13 +253,17 @@ p { margin: 0 0 var(--space-2); }
 .dropdown-menu a strong { display: block; font-weight: 600; font-size: 0.9rem; }
 .dropdown-menu a span { display: block; color: var(--muted); font-size: 0.8rem; }
 
-/* Two-line menu icon: drawn flush with the right margin, 44px tap area */
+/* Two-line menu icon: drawn flush with the right margin, 44px tap height, "Menu" label balances the name */
 .menu-toggle {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  width: 44px;
+  gap: 10px;
   height: 44px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
   background: none;
   border: 0;
   padding: 0;
@@ -1133,7 +1141,7 @@ dialog.sheet::backdrop {
 @media (min-width: 761px) {
   .nav-links {
     left: auto;
-    right: max(20px, calc((100% - 1080px) / 2));
+    right: 20px;
     width: 320px;
     top: 80px;
     border: 1px solid var(--line);
