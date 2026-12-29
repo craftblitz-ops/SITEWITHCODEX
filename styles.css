@@ -163,8 +163,6 @@ p { margin: 0 0 var(--space-2); }
   .lp-header .logo { font-size: 0.95rem; }
   .lp-header .logo-mark { height: 32px; }
   .lp-header .btn { padding: 7px 12px; font-size: 0.75rem; white-space: nowrap; }
-  .lp-header-actions { gap: 8px; }
-  .btn-extra { display: none; }
 }
 
 @media (max-width: 350px) {
@@ -251,14 +249,23 @@ p { margin: 0 0 var(--space-2); }
 .dropdown-menu a strong { display: block; font-weight: 600; font-size: 0.9rem; }
 .dropdown-menu a span { display: block; color: var(--muted); font-size: 0.8rem; }
 
+/* Two-line menu icon: drawn flush with the right margin, 44px tap area */
 .menu-toggle {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 44px;
+  height: 44px;
   background: none;
   border: 0;
-  font-size: 1.4rem;
+  padding: 0;
   cursor: pointer;
-  color: var(--text);
-  padding: 6px;
+}
+.menu-toggle span {
+  width: 22px;
+  height: 10px;
+  border-top: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
 }
 
 /* ---------- Buttons ---------- */
@@ -944,8 +951,6 @@ dialog.sheet::backdrop {
 
 /* ---------- Landing page (ITR/GST ad page) ---------- */
 
-.lp-header-actions { display: flex; align-items: center; gap: var(--space-2); }
-.lp-header-actions .phone-link { font-size: 1.1rem; }
 
 .stat-row { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-4); }
 
@@ -1089,48 +1094,58 @@ dialog.sheet::backdrop {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* Header menu: tighten, then collapse, so links never reach the centred logo */
-@media (max-width: 1120px) {
-  .nav-links { gap: 20px; }
+/* Header: name left, CA logo centre, menu right, at every width */
+.nav-links {
+  display: none;
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-1) 20px var(--space-3);
+  font-size: 1.05rem;
 }
-@media (max-width: 1000px) {
-  .menu-toggle { display: block; }
 
+.nav-links.show { display: flex; }
+.nav-links > a,
+.nav-dropdown > button { padding: 12px 0; width: 100%; text-align: left; opacity: 1; }
+.nav-links .btn { margin-top: var(--space-2); }
+
+.nav-dropdown > button::after { display: none; }
+
+.dropdown-menu {
+  display: block;
+  position: static;
+  transform: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0 0 0 var(--space-2);
+  min-width: 0;
+}
+
+.dropdown-menu::before { display: none; }
+.dropdown-menu a span { display: none; }
+
+@media (min-width: 761px) {
   .nav-links {
-    display: none;
-    position: absolute;
-    top: 56px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    padding: var(--space-1) 20px var(--space-3);
-    font-size: 1.05rem;
+    left: auto;
+    right: max(20px, calc((100% - 1080px) / 2));
+    width: 320px;
+    top: 64px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
   }
-
-  .nav-links.show { display: flex; }
-  .nav-links > a,
-  .nav-dropdown > button { padding: 12px 0; width: 100%; text-align: left; opacity: 1; }
-  .nav-links .btn { margin-top: var(--space-2); }
-
-  .nav-dropdown > button::after { display: none; }
-
-  .dropdown-menu {
-    display: block;
-    position: static;
-    transform: none;
-    border: 0;
-    box-shadow: none;
-    padding: 0 0 0 var(--space-2);
-    min-width: 0;
-  }
-
-  .dropdown-menu::before { display: none; }
-  .dropdown-menu a span { display: none; }
 }
+
+/* Keep calculators inside the screen on phones */
+.tool-layout > * { min-width: 0; }
+.field .segmented { position: relative; }
+.field .segmented input { width: 1px; }
 
 @media (max-width: 760px) {
   body { font-size: 16px; }
