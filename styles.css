@@ -141,9 +141,21 @@ p { margin: 0 0 var(--space-2); }
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
+}
+
+/* Official CA India logo: keep its white background, colours and proportions */
+.logo-mark {
+  height: 40px;
+  width: auto;
+  flex: none;
+  background: var(--white);
 }
 
 .nav-links {
