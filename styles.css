@@ -137,7 +137,7 @@ p { margin: 0 0 var(--space-2); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 56px;
+  min-height: 72px;
 }
 
 .logo {
@@ -1098,7 +1098,7 @@ dialog.sheet::backdrop {
 .nav-links {
   display: none;
   position: absolute;
-  top: 56px;
+  top: 72px;
   left: 0;
   right: 0;
   flex-direction: column;
@@ -1135,7 +1135,7 @@ dialog.sheet::backdrop {
     left: auto;
     right: max(20px, calc((100% - 1080px) / 2));
     width: 320px;
-    top: 64px;
+    top: 80px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -1144,11 +1144,22 @@ dialog.sheet::backdrop {
 
 /* Keep calculators inside the screen on phones */
 .tool-layout > * { min-width: 0; }
-.field .segmented { position: relative; }
+.segmented { position: relative; }
 .field .segmented input { width: 1px; }
 
 @media (max-width: 760px) {
   body { font-size: 16px; }
+
+  /* Calculators on phones: bigger slider touch area, tables that fit */
+  .tool-layout .panel { padding: 20px; }
+  .field input[type="range"] { height: 36px; margin: 4px 0 0; }
+  .tool-layout .kv { gap: var(--space-1); }
+  .tool-layout .kv > div { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; }
+  .schedule-table th:nth-child(2),
+  .schedule-table td:nth-child(2) { display: none; }
+  .schedule-table { font-size: 0.8rem; }
+  .schedule-table th,
+  .schedule-table td { padding: 10px 4px; }
 
   .hero { padding: var(--space-8) 0 var(--space-7); }
   .section { padding: var(--space-7) 0; }
@@ -1256,7 +1267,7 @@ dialog.sheet::backdrop {
 @media (max-width: 760px) {
   .promises.three { grid-template-columns: 1fr; }
 }
-#qualify { scroll-margin-top: 56px; }
+#qualify { scroll-margin-top: 72px; }
 
 /* Accent touches */
 .hero-stats strong { color: var(--primary); }

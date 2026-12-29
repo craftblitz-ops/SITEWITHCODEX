@@ -22,7 +22,7 @@
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=2" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229c" />
+  <link rel="stylesheet" href="styles.css?v=20261229d" />
 </head>
 <body>
   <header class="site-header">
@@ -76,7 +76,7 @@
           <div class="field">
             <label for="tenure">Tenure</label>
             <div class="field-row" style="align-items:center;">
-              <input id="tenure" type="number" min="1" step="1" value="10" inputmode="numeric">
+              <input id="tenure" type="number" min="1" max="50" step="1" value="10" inputmode="numeric">
               <div class="segmented">
                 <input type="radio" name="unit" id="uYears" value="years" checked><label for="uYears">Years</label>
                 <input type="radio" name="unit" id="uMonths" value="months"><label for="uMonths">Months</label>
@@ -117,7 +117,7 @@
               </div>
             </div>
             <div class="table-wrap" style="max-height: 560px; overflow-y: auto;">
-              <table class="data-table">
+              <table class="data-table schedule-table">
                 <thead id="schedHead"></thead>
                 <tbody id="schedule"></tbody>
               </table>
@@ -158,7 +158,9 @@
         const P = Math.max(0, +$("amount").value || 0);
         const annual = Math.max(0, +$("rate").value || 0);
         const unit = document.querySelector('input[name="unit"]:checked').value;
-        const t = Math.max(1, Math.round(+$("tenure").value || 1));
+        const maxT = unit === "years" ? 50 : 600; // cap so a typo can't build a huge table
+        $("tenure").max = maxT;
+        const t = Math.min(maxT, Math.max(1, Math.round(+$("tenure").value || 1)));
         const n = unit === "years" ? t * 12 : t;
         const r = annual / 12 / 100;
 
