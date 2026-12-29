@@ -137,6 +137,8 @@ if (stickyCta && qualify && "IntersectionObserver" in window) {
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
   targets.forEach((el) => {
+    // Calculator inputs and results are always visible
+    if (el.closest(".tool-layout")) return;
     // Leave anything already on screen alone, so nothing flickers on load
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     // Cards in a row come in one after another
